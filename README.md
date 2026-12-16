@@ -11,6 +11,7 @@ brew install --cask jansim/tools/<name>
 | [`doctopus`](https://github.com/jansim/doctopus) | Document manager that OCRs, indexes, tags and files a folder |
 | [`smol-pdf`](https://github.com/jansim/smol-pdf) | PDF compressor, with the command-line tool `smolpdf` |
 | [`smol-vid`](https://github.com/jansim/smol-vid) | Video compressor using ffmpeg, with the command-line tool `smolvid` |
+| [`tailor-cv`](https://github.com/jansim/tailor-cv) | Tailor: tailors a Typst CV to each application, with the command-line tool `tailor` |
 
 Use the full name `jansim/tools/<name>` the first time: installing a cask by its full name is how you
 tell Homebrew to trust it.
