@@ -23,6 +23,11 @@ cask "tailor-cv" do
     run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/Tailor.app"]
   end
 
+  zap trash: [
+    "~/Library/Preferences/io.simson.tailor.plist",
+    "~/Library/Saved Application State/io.simson.tailor.savedState",
+  ]
+
   # Tailor renders with an installed Typst and keeps versions with git rather
   # than bundled ones. The cask doesn't install either: git comes with macOS,
   # and the app says how to install a tool it can't find.
@@ -30,9 +35,4 @@ cask "tailor-cv" do
     Tailor renders CVs with Typst, which this cask doesn't install:
       brew install typst
   EOS
-
-  zap trash: [
-    "~/Library/Preferences/io.simson.tailor.plist",
-    "~/Library/Saved Application State/io.simson.tailor.savedState",
-  ]
 end
