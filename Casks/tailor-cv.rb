@@ -11,9 +11,6 @@ cask "tailor-cv" do
   desc "Tailors a Typst CV to each application, in several languages"
   homepage "https://github.com/jansim/tailor-cv"
 
-  # Tailor renders with an installed Typst rather than a bundled one. It keeps
-  # versions with git, which macOS provides.
-  depends_on formula: "typst"
   depends_on macos: :sonoma
 
   app "Tailor.app"
@@ -25,6 +22,14 @@ cask "tailor-cv" do
   postflight_steps do
     run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/Tailor.app"]
   end
+
+  # Tailor renders with an installed Typst and keeps versions with git rather
+  # than bundled ones. The cask doesn't install either: git comes with macOS,
+  # and the app says how to install a tool it can't find.
+  caveats <<~EOS
+    Tailor renders CVs with Typst, which this cask doesn't install:
+      brew install typst
+  EOS
 
   zap trash: [
     "~/Library/Preferences/io.simson.tailor.plist",
