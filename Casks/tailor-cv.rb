@@ -11,9 +11,8 @@ cask "tailor-cv" do
   desc "Tailors a Typst CV to each application, in several languages"
   homepage "https://github.com/jansim/tailor-cv"
 
-  # Tailor renders with an installed Typst and keeps versions with git rather
-  # than bundled ones.
-  depends_on formula: "git"
+  # Tailor renders with an installed Typst rather than a bundled one. It keeps
+  # versions with git, which macOS provides.
   depends_on formula: "typst"
   depends_on macos: :sonoma
 
