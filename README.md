@@ -9,6 +9,7 @@ brew install --cask jansim/tools/<name>
 | --- | --- |
 | [`apple-calendar-custom-url`](https://github.com/jansim/apple-calendar-custom-url) | Adds your own meeting links to Apple Calendar's video call options |
 | [`doctopus`](https://github.com/jansim/doctopus) | Document manager that OCRs, indexes, tags and files a folder |
+| [`smol`](https://github.com/jansim/smol) | Compressor for videos, audio, images and PDFs, with the command-line tool `smol` |
 | [`smol-pdf`](https://github.com/jansim/smol-pdf) | PDF compressor, with the command-line tool `smolpdf` |
 | [`smol-vid`](https://github.com/jansim/smol-vid) | Video compressor using ffmpeg, with the command-line tool `smolvid` |
 | [`tailor-cv`](https://github.com/jansim/tailor-cv) | Tailor: tailors a Typst CV to each application, with the command-line tool `tailor` |
