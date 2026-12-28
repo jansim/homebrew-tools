@@ -11,9 +11,6 @@ cask "smol" do
   desc "Compressor for videos, audio, images and PDFs"
   homepage "https://github.com/jansim/smol"
 
-  # smol compresses videos and audio with an installed ffmpeg rather than a
-  # bundled one.
-  depends_on formula: "ffmpeg"
   depends_on macos: :sonoma
 
   app "smol.app"
@@ -30,4 +27,12 @@ cask "smol" do
     "~/Library/Preferences/io.simson.smol.plist",
     "~/Library/Saved Application State/io.simson.smol.savedState",
   ]
+
+  # ffmpeg is optional, which casks can't declare as a dependency: smol finds
+  # an installed one by itself, and says how to install it when it's needed.
+  caveats <<~EOS
+    smol compresses images and PDFs on its own. For videos and audio it uses
+    ffmpeg, which this cask doesn't install. If you don't have it yet:
+      brew install ffmpeg
+  EOS
 end
